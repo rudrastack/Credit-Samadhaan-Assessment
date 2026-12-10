@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Samadhan Credit - EMI Calculator</title>
+  <title>Samadhan Credit — EMI Calculator</title>
   <link rel="stylesheet" href="index.css" />
 </head>
 <body>
@@ -13,10 +13,147 @@
         <span class="brand-badge">SC</span>
         <div>
           <h1>Samadhan Credit</h1>
-          <p class="subtitle">Simple Loan EMI Calculator</p>
+          <p class="subtitle">Loan EMI Calculator</p>
         </div>
       </div>
     </header>
+
+    <section class="calculator-card" aria-label="EMI Calculator">
+      <!-- Left: Inputs -->
+      <div class="inputs-panel">
+        <!-- Loan Amount -->
+        <div class="input-group">
+          <div class="label-row">
+            <label for="loanAmountInput">Loan Amount</label>
+            <div class="number-box">
+              <span class="unit">₹</span>
+              <input
+                type="number"
+                id="loanAmountInput"
+                min="10000"
+                max="10000000"
+                step="5000"
+                value="500000"
+              />
+            </div>
+          </div>
+          <input
+            type="range"
+            id="loanAmountSlider"
+            min="10000"
+            max="10000000"
+            step="5000"
+            value="500000"
+            aria-label="Loan Amount Slider"
+          />
+          <div class="range-limits">
+            <span>₹10,000</span>
+            <span>₹1,00,00,000</span>
+          </div>
+        </div>
+
+        <!-- Interest Rate -->
+        <div class="input-group">
+          <div class="label-row">
+            <label for="interestRateInput">Interest Rate (p.a.)</label>
+            <div class="number-box">
+              <input
+                type="number"
+                id="interestRateInput"
+                min="0"
+                max="36"
+                step="0.1"
+                value="10.5"
+              />
+              <span class="unit">%</span>
+            </div>
+          </div>
+          <input
+            type="range"
+            id="interestRateSlider"
+            min="0"
+            max="36"
+            step="0.1"
+            value="10.5"
+            aria-label="Interest Rate Slider"
+          />
+          <div class="range-limits">
+            <span>0%</span>
+            <span>36%</span>
+          </div>
+        </div>
+
+        <!-- Loan Tenure -->
+        <div class="input-group">
+          <div class="label-row">
+            <label for="tenureInput">Loan Tenure</label>
+            <div class="tenure-controls">
+              <div class="number-box">
+                <input
+                  type="number"
+                  id="tenureInput"
+                  min="1"
+                  max="30"
+                  step="1"
+                  value="5"
+                />
+              </div>
+              <div class="unit-toggle" role="group" aria-label="Tenure Unit">
+                <button type="button" id="btnYears" class="active">Yr</button>
+                <button type="button" id="btnMonths">Mo</button>
+              </div>
+            </div>
+          </div>
+          <input
+            type="range"
+            id="tenureSlider"
+            min="1"
+            max="30"
+            step="1"
+            value="5"
+            aria-label="Loan Tenure Slider"
+          />
+          <div class="range-limits">
+            <span id="tenureMinLabel">1 Yr</span>
+            <span id="tenureMaxLabel">30 Yrs</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Results -->
+      <div class="results-panel">
+        <div class="emi-highlight">
+          <span class="emi-label">Monthly EMI</span>
+          <div class="emi-value" id="monthlyEmi">₹10,747</div>
+        </div>
+
+        <div class="breakdown-bar" aria-hidden="true">
+          <div class="bar-principal" id="principalBar"></div>
+          <div class="bar-interest" id="interestBar"></div>
+        </div>
+
+        <div class="summary-list">
+          <div class="summary-item">
+            <span class="summary-label">
+              <span class="dot dot-principal"></span>
+              Principal Amount
+            </span>
+            <strong id="totalPrincipal">₹5,00,000</strong>
+          </div>
+          <div class="summary-item">
+            <span class="summary-label">
+              <span class="dot dot-interest"></span>
+              Total Interest
+            </span>
+            <strong id="totalInterest">₹1,44,817</strong>
+          </div>
+          <div class="summary-item total-row">
+            <span class="summary-label">Total Amount Payable</span>
+            <strong id="totalPayment">₹6,44,817</strong>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <script src="script.js"></script>
